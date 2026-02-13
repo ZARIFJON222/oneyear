@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ona Yer | Kelajakni birga quramiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      .page-content {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      .page-content.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hero-section {
+        background:
+          linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)),
+          url("https://images.unsplash.com/photo-1524062734613-58198f79f291?auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .nav-active {
+        color: #059669 !important;
+        border-bottom: 2px solid #059669;
+      }
+
+      /* Top Notification Style */
+      #copy-notification {
+        position: fixed;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2000;
+        transition: top 0.5s ease-in-out;
+      }
+      #copy-notification.show {
+        top: 20px;
+      }
+
+      /* Welcome Modal Animation */
+      #welcome-modal {
+        transition: opacity 0.5s ease;
+      }
+      .modal-content {
+        transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform: scale(0.9);
+      }
+      #welcome-modal.show .modal-content {
+        transform: scale(1);
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-900 overflow-hidden">
+    <!-- Nusxalandi xabari -->
+    <div
+      id="copy-notification"
+      class="bg-emerald-600 text-white px-8 py-4 rounded-full font-bold shadow-2xl flex items-center gap-3"
+    >
+      <i class="fas fa-check-circle"></i>
+      <span>Muvaffaqiyatli nusxalandi!</span>
+    </div>
+
+    <!-- KIRISH MODAL -->
+    <div
+      id="welcome-modal"
+      class="fixed inset-0 z-[1000] bg-slate-900/90 backdrop-blur-xl flex items-center justify-center p-4"
+    >
+      <div
+        class="modal-content bg-white w-full max-w-lg rounded-[40px] overflow-hidden shadow-2xl flex flex-col items-center text-center p-8 md:p-12"
+      >
+        <div
+          class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 text-3xl mb-6 animate-bounce"
+        >
+          <i class="fas fa-heart"></i>
+        </div>
+        <h2 class="text-2xl font-black text-slate-900 mb-4 leading-tight">
+          Mehribon qalb egasi, <br />sizni kutayotganlar bor!
+        </h2>
+        <p class="text-slate-600 mb-8 leading-relaxed italic">
+          "Bizning bugungi kichik ehsonimiz kimningdir ertangi katta tabassumiga
+          sabab bo'lishi mumkin. Bir on to'xtab, murg'ak qalblarga yordam
+          qo'lini cho'zing."
+        </p>
+        <div class="w-full space-y-3">
+          <button
+            onclick="closeModalAndDonate()"
+            class="w-full bg-emerald-600 text-white py-4 rounded-[18px] font-black text-lg hover:bg-emerald-700 transition shadow-lg active:scale-95"
+          >
+            Hozir ehson qilaman
+          </button>
+          <button
+            onclick="closeModalOnly()"
+            class="text-slate-400 font-bold hover:text-slate-600 transition py-2 w-full text-center"
+          >
+            Keyinroq yordam beraman
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigatsiya -->
+    <nav
+      id="main-nav"
+      class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center"
+      >
+        <div
+          class="flex items-center gap-2 cursor-pointer"
+          onclick="showPage('home')"
+        >
+          <div class="bg-emerald-600 p-2 rounded-xl">
+            <i class="fas fa-leaf text-white text-xl"></i>
+          </div>
+          <span class="text-xl font-extrabold text-emerald-900">ONA YER</span>
+        </div>
+
+        <div class="hidden md:flex space-x-6 font-semibold">
+          <button
+            onclick="showPage('home')"
+            id="nav-home"
+            class="nav-link py-2 text-slate-600 hover:text-emerald-600 transition nav-active"
+          >
+            Bosh sahifa
+          </button>
+          <button
+            onclick="showPage('projects')"
+            id="nav-projects"
+            class="nav-link py-2 text-slate-600 hover:text-emerald-600 transition"
+          >
+            Loyihalar
+          </button>
+          <button
+            onclick="showPage('about')"
+            id="nav-about"
+            class="nav-link py-2 text-slate-600 hover:text-emerald-600 transition"
+          >
+            Biz haqimizda
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            onclick="showPage('payment')"
+            class="bg-emerald-600 text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-700 transition shadow-md"
+          >
+            Ehson qilish
+          </button>
+          <button class="md:hidden p-2 text-xl" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobil Menu -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 z-[60] bg-white hidden flex-col p-8 space-y-6 text-xl font-bold"
+    >
+      <div class="flex justify-between items-center mb-4">
+        <span class="text-emerald-800 font-black">MENYU</span>
+        <button onclick="toggleMobileMenu()" class="text-3xl">&times;</button>
+      </div>
+      <button
+        onclick="
+          showPage('home');
+          toggleMobileMenu();
+        "
+        class="text-left border-b pb-2"
+      >
+        Bosh sahifa
+      </button>
+      <button
+        onclick="
+          showPage('projects');
+          toggleMobileMenu();
+        "
+        class="text-left border-b pb-2"
+      >
+        Loyihalarimiz
+      </button>
+      <button
+        onclick="
+          showPage('about');
+          toggleMobileMenu();
+        "
+        class="text-left border-b pb-2"
+      >
+        Biz haqimizda
+      </button>
+      <button
+        onclick="
+          showPage('payment');
+          toggleMobileMenu();
+        "
+        class="bg-emerald-600 text-white p-4 rounded-2xl text-center"
+      >
+        Hozir ehson qilish
+      </button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="pt-20 min-h-screen">
+      <!-- BOSH SAHIFA -->
+      <section id="home" class="page-content active">
+        <div
+          class="hero-section h-[70vh] flex items-center justify-center text-center text-white px-6"
+        >
+          <div class="max-w-3xl space-y-6">
+            <h1 class="text-4xl md:text-7xl font-black leading-tight">
+              Ehsoningiz — <br /><span class="text-emerald-400"
+                >najot kaliti</span
+              >
+            </h1>
+            <p class="text-lg opacity-90">
+              Ona Yer platformasi orqali yordamga muhtojlarga eng ishonchli yo'l
+              bilan yordam bering.
+            </p>
+            <button
+              onclick="showPage('payment')"
+              class="bg-emerald-600 px-10 py-4 rounded-2xl font-black text-lg shadow-xl shadow-emerald-900/30"
+            >
+              Hozir yordam berish
+            </button>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-20">
+          <h2 class="text-3xl font-black mb-12 text-center">
+            Shoshilinch loyihalar
+          </h2>
+          <div
+            id="urgent-projects"
+            class="grid grid-cols-1 md:grid-cols-3 gap-8"
+          >
+            <!-- Dinamik -->
+          </div>
+        </div>
+      </section>
+
+      <!-- LOYIHALAR -->
+      <section id="projects" class="page-content hidden py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4">
+          <h2 class="text-4xl font-black text-center mb-16">
+            Barcha loyihalarimiz
+          </h2>
+          <div
+            id="projects-grid"
+            class="grid grid-cols-1 md:grid-cols-3 gap-8"
+          ></div>
+        </div>
+      </section>
+
+      <!-- BIZ HAQIMIZDA -->
+      <section id="about" class="page-content hidden py-20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+          <h2 class="text-4xl font-black mb-8">Biz haqimizda</h2>
+          <p class="text-slate-600 text-lg leading-relaxed">
+            "Ona Yer" xayriya jamg'armasi har bir muhtoj qalbga quvonch
+            ulashishni maqsad qilgan. Biz shaffoflik va ishonchni birinchi
+            o'ringa qo'yamiz.
+          </p>
+        </div>
+      </section>
+
+      <!-- TO'LOV SAHIFASI (OQ FON) -->
+      <section
+        id="payment"
+        class="page-content hidden bg-white fixed inset-0 z-[150] overflow-y-auto"
+      >
+        <div class="max-w-4xl mx-auto px-6 py-12">
+          <button
+            onclick="showPage('home')"
+            class="mb-10 flex items-center gap-3 text-slate-500 font-bold"
+          >
+            <i class="fas fa-arrow-left"></i> Saytga qaytish
+          </button>
+
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-black mb-4">To'lov ma'lumotlari</h2>
+            <p class="text-slate-500 italic">
+              "Zarur bo'lganlar uchun qilgan ehsoningiz mangu savobdir."
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- HUMO -->
+            <div
+              class="bg-slate-50 p-8 rounded-[32px] border border-slate-100 cursor-pointer active:scale-95 transition"
+              onclick="copyToClipboard('9860 1234 5678 9012')"
+            >
+              <div class="flex justify-between items-start mb-10">
+                <div class="w-12 h-8 bg-emerald-600 rounded"></div>
+                <span class="text-emerald-600 font-black italic text-xl"
+                  >HUMO</span
+                >
+              </div>
+              <p class="text-[10px] text-slate-400 font-black uppercase mb-2">
+                Karta raqami (nusxa olish uchun bosing)
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-xl font-mono font-bold"
+                  >9860 0825 9574 1982</span
+                >
+                <i class="far fa-copy text-slate-300"></i>
+              </div>
+            </div>
+
+            <!-- VISA -->
+            <div
+              class="bg-slate-50 p-8 rounded-[32px] border border-slate-100 cursor-pointer active:scale-95 transition"
+              onclick="copyToClipboard('4263 9876 5432 1098')"
+            >
+              <div class="flex justify-between items-start mb-10">
+                <div class="w-12 h-8 bg-blue-600 rounded"></div>
+                <span class="text-blue-600 font-black italic text-xl"
+                  >VISA</span
+                >
+              </div>
+              <p class="text-[10px] text-slate-400 font-black uppercase mb-2">
+                Karta raqami (nusxa olish uchun bosing)
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-xl font-mono font-bold"
+                  >4176 5500 1372 1364</span
+                >
+                <i class="far fa-copy text-slate-300"></i>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="mt-12 p-8 bg-emerald-50 rounded-[30px] text-center text-emerald-800 font-bold"
+          >
+            <p>Ehson qilgach, chekni @onayer_admin manziliga yuboring.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      id="main-footer"
+      class="bg-slate-900 text-slate-500 py-12 text-center"
+    >
+      <p class="font-black text-white mb-2">ONA YER JAMG'ARMASI</p>
+      <p class="text-xs">&copy; 2026 Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+      const allProjects = [
+        {
+          id: 1,
+          title: "Bolalarga hayot ulashing",
+          img: "https://images.unsplash.com/photo-1538108197017-c1a966b9339f?w=600",
+          progress: 85,
+        },
+        {
+          id: 2,
+          title: "Toza suv - mangu hayot",
+          img: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600",
+          progress: 60,
+        },
+        {
+          id: 3,
+          title: "Ta'lim uchun imkoniyat",
+          img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600",
+          progress: 40,
+        },
+      ];
+
+      function showPage(pageId) {
+        const page = document.getElementById(pageId);
+        if (!page) return; // Himoya: agar sahifa topilmasa hech nima qilmaslik
+
+        document.querySelectorAll(".page-content").forEach((p) => {
+          p.classList.add("hidden");
+          p.classList.remove("active");
+        });
+
+        page.classList.remove("hidden");
+        setTimeout(() => page.classList.add("active"), 10);
+
+        // Boshqaruv elementlarini yashirish/ko'rsatish
+        const isPayment = pageId === "payment";
+        document
+          .getElementById("main-nav")
+          .classList.toggle("hidden", isPayment);
+        document
+          .getElementById("main-footer")
+          .classList.toggle("hidden", isPayment);
+
+        // Nav linklar holati
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((btn) => btn.classList.remove("nav-active"));
+        const currentNav = document.getElementById("nav-" + pageId);
+        if (currentNav) currentNav.classList.add("nav-active");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function closeModalOnly() {
+        document.getElementById("welcome-modal").classList.add("hidden");
+        document.body.classList.remove("overflow-hidden");
+      }
+
+      function closeModalAndDonate() {
+        closeModalOnly();
+        showPage("payment");
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById("projects-grid");
+        const urgent = document.getElementById("urgent-projects");
+        let html = "";
+        allProjects.forEach((p) => {
+          html += `
+                    <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-slate-100 flex flex-col">
+                        <img src="${p.img}" class="h-48 w-full object-cover">
+                        <div class="p-6">
+                            <h3 class="font-black text-lg mb-4">${p.title}</h3>
+                            <div class="w-full bg-slate-100 h-2 rounded-full mb-4">
+                                <div class="bg-emerald-500 h-full rounded-full" style="width:${p.progress}%"></div>
+                            </div>
+                            <button onclick="showPage('payment')" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold">Hissa qo'shish</button>
+                        </div>
+                    </div>
+                `;
+        });
+        if (grid) grid.innerHTML = html;
+        if (urgent) urgent.innerHTML = html;
+      }
+
+      function copyToClipboard(text) {
+        const el = document.createElement("textarea");
+        el.value = text;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+
+        const notif = document.getElementById("copy-notification");
+        notif.classList.add("show");
+        setTimeout(() => notif.classList.remove("show"), 3000);
+      }
+
+      function toggleMobileMenu() {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+        document.getElementById("mobile-menu").classList.toggle("flex");
+      }
+
+      window.onload = () => {
+        renderProjects();
+        setTimeout(
+          () => document.getElementById("welcome-modal").classList.add("show"),
+          100,
+        );
+      };
+    </script>
+  </body>
+</html>
